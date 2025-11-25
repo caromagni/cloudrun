@@ -74,7 +74,8 @@ def full_sync_tipos_tareas(clasificacion=None, id_user=None,url_post=None,is_sub
             logger_config.logger.debug('USER FROM CONTROLLER BEFORE SYNC')
             logger_config.logger.debug(f'entity: {entity}')
             logger_config.logger.debug(f'id: {id}')
-            sync.sync_tipo_tarea(clasificacion,entity, tipo_data['id'],url_post, id_user)
+            #sync.sync_tipo_tarea(clasificacion,entity, tipo_data['id'],url_post, id_user)
+            sync.sync_tipo_tarea(entity, tipo_data['id'],url_post, id_user)
             success_count += 1
         except Exception as e:
             logger_config.logger.error(f"Error syncing tipo tarea {tipo_data.get('id', 'unknown')}: {e}")
