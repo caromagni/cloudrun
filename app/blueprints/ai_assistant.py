@@ -27,7 +27,7 @@ def chat():
 
         # Fetch tasks and prepare context
         user_groups = ",".join([str(grupo['id_grupo']) for grupo in loggedUser["grupo"]])
-        res, _ = get_all_tarea_detalle(grupos=user_groups)
+        res, _ = get_all_tarea_detalle(grupos=user_groups, ia=True)
 
         context="""Eres un asistente de sistema de gestion de tareas, el usuario es el que viene en loggedUser (loggedUser['nombre_completo']) te puede preguntar por informacion de las tareas.
         El usuario pertenece a uno o mas grupos, las tareas están asignadas a un grupo y a un usuario de ese grupo.
