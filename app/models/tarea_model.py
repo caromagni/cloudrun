@@ -2300,7 +2300,7 @@ def get_tarea_grupo_by_id(username=None, page=1, per_page=10):
     return results, total         
 
 
-def get_all_tarea_detalle(username=None, page=1, per_page=10, titulo='', label='', labels=None, id_expediente=None, id_expte_ext=None, id_actuacion=None, id_actuacion_ext=None, id_tipo_tarea=None, id_usuario_asignado=None, grupos=None, id_tarea=None, fecha_desde=None, fecha_hasta=None, fecha_fin_desde=None, fecha_fin_hasta=None, prioridad=0, estado=0, eliminado=None, tiene_notas=None, reasignada_grupo=None, sin_usuario_asignado=None, id_dominio=None, order_fecha_fin=None, order_fecha_creacion=None, order_fecha_inicio=None):
+def get_all_tarea_detalle(username=None, page=1, per_page=10, titulo='', label='', labels=None, id_expediente=None, id_expte_ext=None, id_actuacion=None, id_actuacion_ext=None, id_tipo_tarea=None, id_usuario_asignado=None, grupos=None, id_tarea=None, fecha_desde=None, fecha_hasta=None, fecha_fin_desde=None, fecha_fin_hasta=None, prioridad=0, estado=0, eliminado=None, tiene_notas=None, reasignada_grupo=None, sin_usuario_asignado=None, id_dominio=None, order_fecha_fin=None, order_fecha_creacion=None, order_fecha_inicio=None, ia=None):
     
     def make_cache_key():
         # Generate a unique cache key based on the function arguments
@@ -2429,11 +2429,13 @@ def get_all_tarea_detalle(username=None, page=1, per_page=10, titulo='', label='
                     arr_dominios.append(dominio_ref)
                 else:
                     # Para los siguientes, comparamos con el dominio de referencia
-                    if dominio.id_dominio_ext != dominio_ref:
-                        raise Exception(
-                            f"Los grupos deben pertenecer al mismo dominio. "
-                            f"Grupo: {g} Dominio: {str(dominio.id_dominio_ext)} (ref: {str(dominio_ref)})"
-                        )
+                    # Para la consulta del Asistente AI no controlo grupos y dominios
+                    if ia==False:
+                        if dominio.id_dominio_ext != dominio_ref:
+                            raise Exception(
+                                f"Los grupos deben pertenecer al mismo dominio. "
+                                f"Grupo: {g} Dominio: {str(dominio.id_dominio_ext)} (ref: {str(dominio_ref)})"
+                            )
 
                 if id_dominio is not None and dominio.id_dominio_ext != uuid.UUID(id_dominio):
                     raise Exception(
